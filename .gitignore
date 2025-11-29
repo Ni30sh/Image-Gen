@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+myenv/
+*.egg-info/
+dist/
+build/
+
+# Generated images
+generated_images/
+outputs/
+*.png
+*.jpg
+*.jpeg
+
+# Model cache
+.cache/
+models/
+*.ckpt
+*.safetensors
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+
+
+

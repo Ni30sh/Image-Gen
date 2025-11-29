@@ -1,0 +1,27 @@
+# Core dependencies
+torch>=2.0.0
+torchvision>=0.15.0
+diffusers>=0.21.0
+transformers>=4.30.0
+accelerate>=0.20.0
+safetensors>=0.3.0
+
+# Web interface
+Flask>=3.0.0
+Flask-Cors>=4.0.0
+Pillow>=10.0.0
+
+# Image processing
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Utilities
+python-dateutil>=2.8.2
+tqdm>=4.65.0
+
+# Optional: for better performance
+xformers>=0.0.20; sys_platform != "win32"  # Windows may have issues with xformers
+
+
+
+

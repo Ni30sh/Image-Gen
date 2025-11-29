@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid">
+    <div class="card">
+        <h2>Prompt Settings</h2>
+        <form id="generationForm">
+            <label>
+                Prompt
+                <textarea name="prompt" placeholder="a futuristic city at sunset with flying cars" required></textarea>
+            </label>
+
+            <label>
+                Negative Prompt
+                <textarea name="negative_prompt" placeholder="blurry, low quality, distorted"></textarea>
+            </label>
+
+            <div class="form-grid">
+                <label>
+                    Number of Images
+                    <input type="number" name="num_images" min="1" max="4" value="1">
+                </label>
+                <label>
+                    Style Guidance
+                    <select name="style">
+                        <option value="photorealistic">Photorealistic</option>
+                        <option value="artistic">Artistic</option>
+                        <option value="cartoon">Cartoon</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="form-grid">
+                <label>
+                    Inference Steps
+                    <input type="number" name="num_inference_steps" min="20" max="100" step="5" value="50">
+                </label>
+                <label>
+                    Guidance Scale
+                    <input type="number" name="guidance_scale" min="1" max="20" step="0.5" value="7.5">
+                </label>
+            </div>
+
+            <div class="form-grid">
+                <label>
+                    Image Size
+                    <select name="image_size">
+                        <option value="512x512">512 x 512</option>
+                        <option value="768x768">768 x 768</option>
+                        <option value="512x768">512 x 768 (Portrait)</option>
+                        <option value="768x512">768 x 512 (Landscape)</option>
+                    </select>
+                </label>
+                <label>
+                    Seed (optional)
+                    <input type="number" name="seed" placeholder="Random if empty">
+                </label>
+            </div>
+
+            <div class="form-grid">
+                <label>
+                    Export Format
+                    <select name="export_format">
+                        <option value="PNG">PNG</option>
+                        <option value="JPEG">JPEG</option>
+                    </select>
+                </label>
+                <label>
+                    Custom Filename
+                    <input type="text" name="custom_filename" placeholder="auto-generated if empty">
+                </label>
+            </div>
+
+            <div class="toggle">
+                <label>
+                    <input type="checkbox" name="add_watermark" checked>
+                    Add Watermark (AI Generated)
+                </label>
+                <select name="watermark_position">
+                    <option value="bottom-right">Bottom Right</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-right">Top Right</option>
+                    <option value="top-left">Top Left</option>
+                    <option value="center">Center</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">
+                Generate Images
+            </button>
+        </form>
+
+        <div id="statusPanel" class="status-panel hidden">
+            <p id="jobIdText" class="job-id muted"></p>
+            <p class="status-text"></p>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+            <p class="estimate"></p>
+        </div>
+
+        <div id="enhancedPrompt" class="enhanced hidden">
+            <h3>Enhanced Prompt</h3>
+            <pre></pre>
+        </div>
+    </div>
+
+    <div class="card results">
+        <h2>Generated Images</h2>
+        <div id="resultsGrid" class="results-grid empty">
+            <p>No images yet. Submit a prompt to start generating!</p>
+        </div>
+    </div>
+</section>
+
+<section class="grid secondary">
+    <div class="card">
+        <h2>Device & Storage</h2>
+        <div id="deviceInfo" class="info-panel"></div>
+        <div id="storageStats" class="info-panel"></div>
+    </div>
+
+    <div class="card">
+        <h2>Recent Images</h2>
+        <div id="recentImages" class="recent-grid"></div>
+    </div>
+
+    <div class="card">
+        <h2>Responsible Use</h2>
+        <ul class="guidelines">
+            <li>✅ Watermarking ensures transparency for AI-generated images.</li>
+            <li>✅ Built-in content filter blocks harmful or explicit prompts.</li>
+            <li>✅ Metadata (prompt, timestamp, parameters) stored with each image.</li>
+            <li>🚫 No deepfakes or misleading content.</li>
+            <li>🚫 Respect copyright and privacy.</li>
+        </ul>
+        <p>See <a href="/guidelines" target="_blank">ethical guidelines</a> for details.</p>
+    </div>
+</section>
+{% endblock %}
+
